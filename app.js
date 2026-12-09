@@ -85,3 +85,16 @@ document.getElementById('form-agendamento').addEventListener('submit', (e) => {
     aviso.textContent = 'Solicitação recebida! (Configure o número do WhatsApp em app.js para enviar de verdade.)';
   }
 });
+
+// Menu do celular: abre e fecha o painel de links.
+const topo = document.querySelector('.topo');
+const botaoMenu = document.querySelector('.menu-botao');
+function fecharMenu() { topo.classList.remove('menu-aberto'); botaoMenu.setAttribute('aria-expanded', 'false'); botaoMenu.setAttribute('aria-label', 'Abrir menu'); }
+botaoMenu.addEventListener('click', () => {
+  const abrir = !topo.classList.contains('menu-aberto');
+  topo.classList.toggle('menu-aberto', abrir);
+  botaoMenu.setAttribute('aria-expanded', String(abrir));
+  botaoMenu.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+});
+document.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', fecharMenu));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharMenu(); });

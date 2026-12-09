@@ -170,21 +170,130 @@ img.foto { width: 100%; height: 100%; object-fit: cover; padding: 0; display: bl
 .grade-rodape a { color: var(--mostarda); }
 .mudo-claro { color: #CDB9A3; }
 
-@media (max-width: 860px) {
+/* Botões do menu do celular (escondidos no computador) */
+.agendar-rapido, .menu-botao { display: none; }
+.menu-botao { width: 44px; height: 44px; border: 1px solid #6B4A3A; border-radius: 12px; background: transparent; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
+.menu-botao span { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--areia); transition: transform .2s, opacity .2s; }
+.menu-aberto .menu-botao span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-aberto .menu-botao span:nth-child(2) { opacity: 0; }
+.menu-aberto .menu-botao span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 960px) {
+  /* Topo compacto: marca, botão Agendar e menu sanduíche */
+  .topo { position: sticky; }
+  .topo-linha { flex-wrap: nowrap; padding-top: 10px; padding-bottom: 10px; gap: 10px; position: relative; }
+  .marca { margin-right: auto; }
+  .marca-simbolo { width: 34px; height: 34px; }
+  .marca-nome { font-size: 22px; }
+  .marca-sub { font-size: 8px; letter-spacing: 2.4px; margin-top: 3px; }
+  .agendar-rapido { display: inline-flex; min-height: 40px; padding: 8px 16px; font-size: 14px; }
+  .menu-botao { display: flex; flex-shrink: 0; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--texto); border-top: 1px solid #5A3E30; padding: 8px 24px 20px; flex-direction: column; align-items: stretch; gap: 0; box-shadow: 0 16px 32px rgba(0,0,0,.25); }
+  .menu-aberto .menu { display: flex; }
+  .menu a:not(.btn) { padding: 14px 0; border-bottom: 1px solid #4E3426; font-size: 17px; font-family: var(--serif); }
+  .menu .btn { margin-top: 16px; }
+
   .bento { grid-template-columns: 1fr; }
   .bento-grande { grid-column: auto; grid-template-columns: 1fr; gap: 0; }
   .bento-texto { padding: 32px; }
   .bento-grande .foto { min-height: 260px; }
-  .grade-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grade-galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mosaico { height: 420px; }
-  .menu { gap: 14px; }
 }
-@media (max-width: 560px) {
-  .topo { position: static; }
-  .formulario { grid-template-columns: 1fr; padding: 24px; }
-  .formulario .largo { grid-column: auto; }
-  .secao { padding-top: 72px; padding-bottom: 72px; }
-  .faixa-folha, .faixa-areia, .faixa-escura { padding: 72px 0; }
-  .mosaico { height: 340px; }
-  .mosaico-desce { margin-top: 32px; margin-bottom: -32px; }
+
+@media (max-width: 600px) {
+  /* Menos espaço vertical e mais conteúdo por tela */
+  .container { padding-left: 16px; padding-right: 16px; }
+  .secao { padding-top: 48px; padding-bottom: 48px; }
+  .faixa-folha, .faixa-areia, .faixa-escura { padding: 48px 0; }
+  .pilha { gap: 24px; }
+  .cabecalho-secao { gap: 8px; }
+  h2 { font-size: 28px; }
+  .rotulo { font-size: 11px; letter-spacing: 2px; }
+  .menu { padding-left: 16px; padding-right: 16px; }
+
+  /* Hero: texto curto e faixa de fotos em vez do mosaico alto */
+  .hero-grade { padding-top: 28px; padding-bottom: 28px; gap: 24px; }
+  .hero-texto { gap: 14px; flex-basis: 100%; }
+  .hero .traco { display: none; }
+  .hero h1 { font-size: 36px; letter-spacing: -0.8px; }
+  .lead { font-size: 15px; line-height: 1.5; }
+  .acoes { margin-top: 4px; gap: 8px; }
+  .acoes .btn-grande { padding: 12px 20px; font-size: 15px; flex: 1; }
+  .mosaico { flex-basis: 100%; height: 190px; gap: 8px; }
+  .mosaico-coluna { flex-direction: row; gap: 8px; }
+  .mosaico-coluna .foto { border-radius: 14px; }
+  .mosaico-coluna .foto-alta { flex: 1.3; }
+  .mosaico-desce { margin: 0; }
+
+  /* Por que a Raízes: 2 x 2 */
+  .grade-motivos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .motivo { gap: 6px; }
+  .motivo svg { width: 28px; height: 28px; }
+  .motivo h3 { font-size: 18px; }
+  .motivo p { font-size: 13px; line-height: 1.45; }
+
+  /* Serviços: cartões em 2 colunas */
+  .grade-servicos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .servico { background: #285140; border-radius: 16px; padding: 14px; gap: 6px; }
+  .servico svg { width: 26px; height: 26px; }
+  .servico h3 { font-size: 18px; line-height: 1.15; }
+  .servico p { font-size: 12.5px; line-height: 1.4; }
+  .servico a { font-size: 13px; }
+
+  /* Tranças: foto menor e cartões em linhas compactas */
+  .bento { gap: 8px; }
+  .bento-grande { border-radius: 18px; }
+  .bento-grande .foto { min-height: 0; height: 240px; }
+  .bento-texto { padding: 20px; gap: 12px; }
+  .bento-texto blockquote { font-size: 21px; }
+  .bento-texto p { font-size: 14px; line-height: 1.5; }
+  .bento-card:not(.bento-grande) { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; row-gap: 2px; padding: 14px 16px; border-radius: 16px; }
+  .bento-card:not(.bento-grande) svg { grid-row: span 2; width: 28px; height: 28px; align-self: center; }
+  .bento-card h3 { font-size: 17px; }
+  .bento-card p { font-size: 13px; line-height: 1.4; }
+
+  /* Equipe: 2 x 2 */
+  .grade-equipe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pessoa { padding: 8px 8px 14px; border-radius: 18px; gap: 4px; }
+  .pessoa .foto { border-radius: 12px; margin-bottom: 6px; }
+  .pessoa h3 { font-size: 16px; padding: 0 4px; }
+  .pessoa p, .pessoa a { font-size: 12.5px; line-height: 1.4; padding: 0 4px; }
+  .pessoa a { font-size: 12px; word-break: break-all; }
+
+  /* Galeria: 3 colunas pequenas */
+  .grade-galeria { gap: 6px; }
+  .grade-galeria .foto { border-radius: 10px; }
+
+  /* Preços */
+  .precos-grade { gap: 20px; }
+  .pilha-curta { gap: 12px; flex-basis: 100%; }
+  .pilha-curta p { font-size: 15px; line-height: 1.5; }
+  .tabela-precos { flex-basis: 100%; padding: 4px 18px; border-radius: 18px; }
+  .linha-preco { padding: 11px 0; font-size: 14px; }
+  #precos .pilha-curta .btn { display: none; }
+
+  /* Depoimentos: fila deslizante */
+  .grade-depoimentos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; gap: 10px; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  .grade-depoimentos::-webkit-scrollbar { display: none; }
+  .depoimento { flex: 0 0 82%; scroll-snap-align: start; padding: 20px; gap: 10px; border-radius: 18px; }
+  .depoimento blockquote { font-size: 17px; }
+
+  /* Agendar */
+  .agendar { gap: 20px; }
+  .agendar-texto { gap: 12px; flex-basis: 100%; }
+  .passos { font-size: 14px; gap: 6px; }
+  .formulario { flex-basis: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 16px; border-radius: 18px; }
+  .formulario label { font-size: 13px; gap: 4px; min-width: 0; }
+  .formulario input, .formulario select { height: 44px; padding: 0 10px; font-size: 16px; width: 100%; min-width: 0; }
+  .formulario button { height: 48px; }
+
+  /* Onde */
+  .onde { gap: 20px; }
+  .mapa { flex-basis: 100%; aspect-ratio: 16 / 8; border-radius: 18px; }
+
+  /* Rodapé em 2 colunas */
+  .rodape { padding: 32px 0 28px; }
+  .grade-rodape { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; font-size: 13px; line-height: 1.5; }
+  .grade-rodape > div:first-child { grid-column: 1 / -1; }
 }
